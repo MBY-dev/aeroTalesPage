@@ -3,4 +3,19 @@ dist/
 .vite/
 *.local
 .DS_Store
+
+# Exclude from repo
+.claude/
+screenshots/
+CLAUDE.md
+Design.md
+görünüm.png
+header.png
+news.png
+palet.png
+rank.png
 screenshot.png
+app/screenshot.mjs
+buton/
+resimler/
+videolar/
