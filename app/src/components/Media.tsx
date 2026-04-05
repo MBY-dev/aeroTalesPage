@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import SectionTitle from './SectionTitle';
 
 const PlayIcon = ({ size = 44 }: { size?: number }) => (
@@ -31,23 +31,20 @@ interface VideoCardProps {
   thumbnail: string;
   videoSrc: string;
   isLarge?: boolean;
-  index: number;
+  playable?: boolean;
 }
 
-const VideoCard = ({ thumbnail, videoSrc, isLarge, index }: VideoCardProps) => {
+const VideoCard = ({ thumbnail, videoSrc, isLarge, playable = false }: VideoCardProps) => {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.3 + index * 0.15 }}
-      onClick={() => setIsPlaying(true)}
+    <div
+      onClick={() => { if (playable) setIsPlaying(true); }}
       style={{
         position: 'relative',
         borderRadius: '24px',
         overflow: 'hidden',
-        cursor: 'pointer',
+        cursor: playable ? 'pointer' : 'default',
         aspectRatio: '16 / 9',
         border: '3px solid rgba(255, 255, 255, 0.9)',
       }}
@@ -59,30 +56,29 @@ const VideoCard = ({ thumbnail, videoSrc, isLarge, index }: VideoCardProps) => {
             alt="Video thumbnail"
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
-          <PlayIcon size={isLarge ? 60 : 44} />
+          {playable && <PlayIcon size={isLarge ? 60 : 44} />}
         </>
       ) : (
         <video
           src={videoSrc}
           autoPlay
           controls
+          preload="none"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
       )}
-    </motion.div>
+    </div>
   );
 };
 
 const allVideos = [
-  { thumbnail: '/assets/characters/warrior_full.png', videoSrc: '/assets/videos/okcu.mp4' },
   { thumbnail: '/assets/characters/archer_full.png', videoSrc: '/assets/videos/okcu.mp4' },
   { thumbnail: '/assets/header.png', videoSrc: '/assets/videos/bulut.mp4' },
   { thumbnail: '/assets/characters/mage_full.png', videoSrc: '/assets/videos/buyucu.mp4' },
-  { thumbnail: '/assets/characters/fighter_full.png', videoSrc: '/assets/videos/buyucu.mp4' },
 ];
 
 const Media = () => {
-  const [centerIndex, setCenterIndex] = useState(2);
+  const [centerIndex, setCenterIndex] = useState(1);
 
   const getIdx = (offset: number) => {
     return (centerIndex + offset + allVideos.length) % allVideos.length;
@@ -140,20 +136,47 @@ const Media = () => {
           </svg>
         </button>
 
-        {/* Side video left */}
-        <div style={{ width: '200px', flexShrink: 0, opacity: 0.8 }}>
-          <VideoCard thumbnail={leftVideo.thumbnail} videoSrc={leftVideo.videoSrc} index={0} />
-        </div>
+        {/* Side video left - not playable */}
+        <AnimatePresence mode="popLayout">
+          <motion.div
+            key={`left-${getIdx(-1)}`}
+            initial={{ opacity: 0.5 }}
+            animate={{ opacity: 0.8 }}
+            exit={{ opacity: 0.5 }}
+            transition={{ duration: 0.35 }}
+            style={{ width: '200px', flexShrink: 0 }}
+          >
+            <VideoCard thumbnail={leftVideo.thumbnail} videoSrc={leftVideo.videoSrc} />
+          </motion.div>
+        </AnimatePresence>
 
-        {/* Main video center */}
-        <div style={{ width: '380px', flexShrink: 0 }}>
-          <VideoCard thumbnail={centerVideo.thumbnail} videoSrc={centerVideo.videoSrc} isLarge index={1} />
-        </div>
+        {/* Main video center - only this is playable */}
+        <AnimatePresence mode="popLayout">
+          <motion.div
+            key={`center-${centerIndex}`}
+            initial={{ opacity: 0.5 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0.5 }}
+            transition={{ duration: 0.35 }}
+            style={{ width: '380px', flexShrink: 0 }}
+          >
+            <VideoCard thumbnail={centerVideo.thumbnail} videoSrc={centerVideo.videoSrc} isLarge playable />
+          </motion.div>
+        </AnimatePresence>
 
-        {/* Side video right */}
-        <div style={{ width: '200px', flexShrink: 0, opacity: 0.8 }}>
-          <VideoCard thumbnail={rightVideo.thumbnail} videoSrc={rightVideo.videoSrc} index={2} />
-        </div>
+        {/* Side video right - not playable */}
+        <AnimatePresence mode="popLayout">
+          <motion.div
+            key={`right-${getIdx(1)}`}
+            initial={{ opacity: 0.5 }}
+            animate={{ opacity: 0.8 }}
+            exit={{ opacity: 0.5 }}
+            transition={{ duration: 0.35 }}
+            style={{ width: '200px', flexShrink: 0 }}
+          >
+            <VideoCard thumbnail={rightVideo.thumbnail} videoSrc={rightVideo.videoSrc} />
+          </motion.div>
+        </AnimatePresence>
 
         {/* Right Arrow */}
         <button

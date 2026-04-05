@@ -25,6 +25,71 @@ h1, h2, h3, h4 {
   font-family: 'Playfair Display', serif;
 }
 
+/* Aero Tales Gold Title */
+.aero-tales-text {
+  background: linear-gradient(
+    135deg,
+    #8B6914 0%,
+    #C5A028 15%,
+    #D4AF37 25%,
+    #F5D060 40%,
+    #FFF1A8 50%,
+    #F5D060 60%,
+    #D4AF37 75%,
+    #C5A028 85%,
+    #8B6914 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 2px white)
+          drop-shadow(0 0 2px white)
+          drop-shadow(0 0 4px white)
+          drop-shadow(0 2px 4px rgba(139, 105, 20, 0.5))
+          drop-shadow(0 4px 12px rgba(212, 175, 55, 0.3));
+}
+
+/* Hero title - notices blue tones */
+.hero-title-text {
+  background: linear-gradient(
+    180deg,
+    #8BA4B8 0%,
+    #6B8BA3 30%,
+    #4A7088 50%,
+    #6B8BA3 70%,
+    #8BA4B8 100%
+  );
+  background-size: 100% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 3px white)
+          drop-shadow(0 0 3px white)
+          drop-shadow(0 2px 4px rgba(107, 139, 163, 0.4));
+}
+
+.hero-subtitle-text {
+  background: linear-gradient(
+    180deg,
+    #8BA4B8 0%,
+    #5A8099 50%,
+    #8BA4B8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 2px white)
+          drop-shadow(0 0 2px white);
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .notices-grid {

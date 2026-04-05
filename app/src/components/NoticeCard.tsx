@@ -13,7 +13,6 @@ const NoticeCard = ({ image, date, title, index }: NoticeCardProps) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-      whileHover={{ scale: 1.03, y: -4 }}
       style={{
         display: 'flex',
         borderRadius: '16px',
@@ -23,6 +22,15 @@ const NoticeCard = ({ image, date, title, index }: NoticeCardProps) => {
         cursor: 'pointer',
         overflow: 'hidden',
         minHeight: '180px',
+        transition: 'transform 0.25s ease-out, box-shadow 0.25s ease-out',
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = 'scale(1.03) translateY(-4px)';
+        e.currentTarget.style.boxShadow = '0 15px 30px -5px rgba(0, 0, 0, 0.1)';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = 'scale(1) translateY(0)';
+        e.currentTarget.style.boxShadow = '0 10px 25px -5px rgba(0, 0, 0, 0.05)';
       }}
     >
       {/* Thumbnail - 40% */}
@@ -31,7 +39,7 @@ const NoticeCard = ({ image, date, title, index }: NoticeCardProps) => {
         overflow: 'hidden',
         flexShrink: 0,
       }}>
-        <motion.img
+        <img
           src={image}
           alt={title}
           style={{
@@ -39,8 +47,6 @@ const NoticeCard = ({ image, date, title, index }: NoticeCardProps) => {
             height: '100%',
             objectFit: 'cover',
           }}
-          whileHover={{ scale: 1.1 }}
-          transition={{ duration: 0.5 }}
         />
       </div>
 

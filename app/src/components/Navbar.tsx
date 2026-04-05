@@ -23,32 +23,16 @@ const Navbar = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '8px 32px',
+        padding: '16px 32px',
       }}>
         {/* Logo */}
-        <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1, minWidth: '140px' }}>
-          <span style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: '20px',
-            fontWeight: 700,
-            color: '#203748',
-            letterSpacing: '0.04em',
-          }}>
-            <span style={{ fontSize: '22px' }}>A</span>
-            <span style={{ color: '#D4AF37', fontSize: '16px' }}>ERO</span>
-            {' '}
-            <span style={{ fontSize: '22px' }}>T</span>
-            <span style={{ color: '#D4AF37', fontSize: '16px' }}>ALES</span>
-          </span>
-          <span style={{
-            fontSize: '6px',
-            letterSpacing: '0.25em',
-            color: '#A0AEC0',
-            textTransform: 'uppercase' as const,
-          }}>
-            Online The World
-          </span>
-        </div>
+        <a href="/" style={{ display: 'flex', alignItems: 'center', minWidth: '140px', textDecoration: 'none' }}>
+          <img
+            src="/favicon.ico"
+            alt="Aero Tales"
+            style={{ height: '40px', width: 'auto' }}
+          />
+        </a>
 
         {/* Center Nav */}
         <div

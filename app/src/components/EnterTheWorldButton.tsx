@@ -1,6 +1,6 @@
 const EnterTheWorldButton = () => {
   return (
-    <button className="group relative flex items-center justify-center transition-all duration-300 ease-out active:scale-95 rounded-full border-[3px] border-[#D4AF37] bg-gradient-to-r from-[#FBCFE8] via-[#FDE68A] to-[#CFFAFE] shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:shadow-[0_0_25px_rgba(212,175,55,0.6)]" style={{ height: '50px', paddingLeft: '28px', paddingRight: '28px' }}>
+    <button className="group relative flex items-center justify-center transition-all duration-300 ease-out active:scale-95 rounded-full border-[3px] border-[#D4AF37] bg-gradient-to-r from-[#FBCFE8] via-[#FDE68A] to-[#CFFAFE] shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:shadow-[0_0_25px_rgba(212,175,55,0.6)]" style={{ height: '50px', paddingLeft: '28px', paddingRight: '28px', cursor:"pointer" }}>
       {/* Left Diamond */}
       <div className="flex items-center" style={{ marginRight: '12px', flexShrink: 0 }}>
         <svg width="12" height="20" viewBox="0 0 14 24" fill="none">
