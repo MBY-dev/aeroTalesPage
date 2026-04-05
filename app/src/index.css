@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --primary-gold: #D4AF37;
+  --text-dark: #203748;
+  --text-gray: #4B5563;
+  --navbar-bg: rgba(255, 255, 255, 0.4);
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .notices-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .features-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .media-container {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .media-container > div {
+    width: 100% !important;
+    max-width: 380px !important;
+  }
+  .nav-center {
+    display: none !important;
+  }
+  .hero-deco-line {
+    width: 60px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .notice-card {
+    flex-direction: column !important;
+  }
+  .notice-card > div:first-child {
+    width: 100% !important;
+    height: 160px !important;
+  }
+}
