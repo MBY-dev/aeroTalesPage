@@ -1,16 +1,15 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect} from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Hero = () => {
   const [videoStarted, setVideoStarted] = useState(false);
   const [videoEnded, setVideoEnded] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-  const [userInteracted, setUserInteracted] = useState(false);
   const [showTrailer, setShowTrailer] = useState(false);
   const [isMuted, setIsMuted] = useState(() => {
     return localStorage.getItem('aero-muted') === 'true';
   });
   const videoRef = useRef<HTMLVideoElement>(null);
+  const hasStarted = useRef(false);
 
   const showOverlay = !videoStarted || videoEnded;
 
@@ -20,24 +19,9 @@ const Hero = () => {
     }
   }, [isMuted]);
 
-  // Listen for first user interaction anywhere on the page
-  useEffect(() => {
-    const handler = () => {
-      setUserInteracted(true);
-    };
-    document.addEventListener('click', handler, { once: true });
-    document.addEventListener('touchstart', handler, { once: true });
-    document.addEventListener('keydown', handler, { once: true });
-    return () => {
-      document.removeEventListener('click', handler);
-      document.removeEventListener('touchstart', handler);
-      document.removeEventListener('keydown', handler);
-    };
-  }, []);
-
-  // When both video is ready AND user has interacted, play with sound
-  useEffect(() => {
-    if (!videoReady || !userInteracted || videoStarted) return;
+  const handleCanPlayThrough = () => {
+    if (hasStarted.current) return;
+    hasStarted.current = true;
     const video = videoRef.current;
     if (!video) return;
 
@@ -45,16 +29,13 @@ const Hero = () => {
     video.play().then(() => {
       setVideoStarted(true);
     }).catch(() => {
-      // Shouldn't happen after interaction, but fallback
+      // Browser blocked sound, play muted
       video.muted = true;
+      setIsMuted(true);
       video.play().then(() => {
         setVideoStarted(true);
       });
     });
-  }, [videoReady, userInteracted, videoStarted, isMuted]);
-
-  const handleCanPlayThrough = () => {
-    setVideoReady(true);
   };
 
   const toggleMute = () => {
